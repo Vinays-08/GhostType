@@ -1,0 +1,62 @@
+{
+  "name": "ghosttype-demo",
+  "displayName": "GhostType Demo",
+  "publisher": "vinay-local",
+  "version": "1.0.0",
+  "description": "Replay code in an untitled editor.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ghosttype.start",
+        "title": "GhostType: Start Demo"
+      },
+      {
+        "command": "ghosttype.pause",
+        "title": "GhostType: Pause or Resume"
+      },
+      {
+        "command": "ghosttype.stop",
+        "title": "GhostType: Stop"
+      },
+      {
+        "command": "ghosttype.faster",
+        "title": "GhostType: Faster"
+      },
+      {
+        "command": "ghosttype.slower",
+        "title": "GhostType: Slower"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ghosttype.start",
+        "key": "ctrl+alt+s",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ghosttype.pause",
+        "key": "ctrl+alt+p",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ghosttype.stop",
+        "key": "ctrl+alt+x",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ghosttype.faster",
+        "key": "ctrl+alt+f",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ghosttype.slower",
+        "key": "ctrl+alt+d",
+        "when": "editorTextFocus"
+      }
+    ]
+  }
+}
