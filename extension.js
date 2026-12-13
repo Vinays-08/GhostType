@@ -2,7 +2,15 @@ const v = require('vscode'), w = v.window
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 let session, bar, speed = 1
 function refresh(){
-  if (!session) return bar.hide()
+  if (!session) {
+    bar.command='ghosttype.start'
+    bar.text='$(play) GhostType'
+    bar.tooltip='Start GhostType demo'
+    bar.show()
+    return
+  }
+  bar.command='ghosttype.pause'
+  bar.tooltip='Click to pause or resume demo'
   bar.text = '$(record) GhostType Demo  ' + (session.paused?'Paused':'Playing') + '  ' + speed + 'x'
   bar.show()
 }
@@ -71,12 +79,11 @@ async function start(){
 }
 exports.activate=context=>{
   bar=w.createStatusBarItem(v.StatusBarAlignment.Left,100)
-  bar.command='ghosttype.pause'
-  bar.tooltip='Click to pause or resume demo'
   context.subscriptions.push(bar,w.onDidChangeActiveTextEditor(editor=>{
     if(session?.editor && session.editor!==editor){session.paused=true;refresh()}
   }))
   const commands={start,stop,pause(){if(session?.editor===w.activeTextEditor && session?.editor){session.paused=!session.paused;refresh()}},faster(){speed=Math.min(8,speed*2);refresh()},slower(){speed=Math.max(.25,speed/2);refresh()}}
   for(const [id,fn] of Object.entries(commands)) context.subscriptions.push(v.commands.registerCommand('ghosttype.'+id,fn))
+  refresh()
 }
-exports.deactivate=stop
+exports.deactivate=()=>{session=null}

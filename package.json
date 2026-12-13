@@ -2,7 +2,7 @@
   "name": "ghosttype-demo",
   "displayName": "GhostType Demo",
   "publisher": "vinay-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Replay code in an untitled editor.",
   "engines": {
     "vscode": "^1.96.0"
@@ -57,6 +57,22 @@
         "key": "ctrl+alt+d",
         "when": "editorTextFocus"
       }
-    ]
-  }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ghosttype.start",
+          "group": "ghosttype"
+        }
+      ]
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:ghosttype.start",
+    "onCommand:ghosttype.pause",
+    "onCommand:ghosttype.stop",
+    "onCommand:ghosttype.faster",
+    "onCommand:ghosttype.slower"
+  ]
 }
