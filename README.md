@@ -19,3 +19,7 @@ Run `python build.py` with Python 3 in the project directory. The build script g
 ## Tutorial pacing in 1.1.0
 
 Identifiers start slowly and speed up. Leading indentation appears together. Blank lines and lines ending in braces or a colon give the viewer extra reading time. Timing is repeatable for voiceovers. The demo indicator stays visible in the status bar. Playback does not change code authorship or simulate hardware input.
+
+## Visual Demo (1.2.0)
+
+Click GhostType, choose **Visual Demo • Java correction** or **Visual Demo • Current file or selection**, then press Play. The separate panel shows a virtual arrow, line highlights, three speeds and optional previous-line reviews. Only the Java lesson illustrates correcting printIn to println. The panel never moves the OS pointer or edits your file.
