@@ -15,3 +15,7 @@ With editor focus, press Ctrl+Alt plus S to start, P to pause or resume, X to st
 ## Build
 
 Run `python build.py` with Python 3 in the project directory. The build script generates the packaged manifest and writes GhostType.vsix. The script regenerates package.json.
+
+## Tutorial pacing in 1.1.0
+
+Identifiers start slowly and speed up. Leading indentation appears together. Blank lines and lines ending in braces or a colon give the viewer extra reading time. Timing is repeatable for voiceovers. The demo indicator stays visible in the status bar. Playback does not change code authorship or simulate hardware input.

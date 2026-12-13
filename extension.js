@@ -1,5 +1,28 @@
 const v = require('vscode'), w = v.window
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+// Keep a predictable rhythm for narration across repeated recordings.
+function* frames(text) {
+  const lines = text.replace(/\r\n?/g,'\n').split('\n')
+  for (let i=0; i<lines.length; i++) {
+    const line=lines[i]
+    const indent=line.match(/^[ \t]*/)[0]
+    if(indent) yield [indent,30]
+    const body=line.slice(indent.length)
+    for(const [token] of body.matchAll(/[\p{L}\p{M}\p{N}_$]+|./gsu)){
+      let index=0
+      for(const ch of token){
+        const ms=/\s/.test(ch)?45 : /[,():]/.test(ch)?145 :
+          /[;{}]/.test(ch)?210 : [110,85,65,55][Math.min(index,3)]
+        yield [ch,ms]
+        index++
+      }
+    }
+    if(i<lines.length-1){
+      const boundary=!body.trim() || /[{}:]\s*$/.test(body)
+      yield ['\n',boundary?680:body.length>60?500:280]
+    }
+  }
+}
 let session, bar, speed = 1
 function refresh(){
   if (!session) {
@@ -59,7 +82,7 @@ async function start(){
     let version=doc.version
     refresh()
     await sleep(1200)
-    for(const ch of code.replace(/\r\n?/g,'\n')){
+    for(const [ch,delay] of frames(code)){
       while(session===s && s.paused) await sleep(80)
       if(session!==s) return
       if(doc.isClosed||doc.isUntitled===false||doc.version!==version||w.activeTextEditor!==editor) throw Error('Output changed. Playback stopped.')
@@ -70,8 +93,7 @@ async function start(){
       const pos=doc.lineAt(doc.lineCount-1).range.end
       editor.selection=new v.Selection(pos,pos)
       editor.revealRange(editor.selection,v.TextEditorRevealType.InCenterIfOutsideViewport)
-      const delay=ch==='\n'?320:/[;{},)]/.test(ch)?160:ch===' '?35:70
-      await sleep(delay*(0.6+Math.random())/speed)
+      await sleep(delay/speed)
     }
     if(session===s) w.setStatusBarMessage('GhostType demo complete',3000)
   }catch(e){if(session===s) w.showWarningMessage('GhostType • '+e.message)}

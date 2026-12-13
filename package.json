@@ -2,7 +2,7 @@
   "name": "ghosttype-demo",
   "displayName": "GhostType Demo",
   "publisher": "vinay-local",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Replay code in an untitled editor.",
   "engines": {
     "vscode": "^1.96.0"
